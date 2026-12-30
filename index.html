@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -13,18 +13,18 @@
   }
   *{box-sizing:border-box;}
   body{
-    margin:0; padding:24px 16px 48px;
+    margin:0; padding:18px 16px 40px;
     background:radial-gradient(1200px 600px at 50% -10%, #1f2740 0%, var(--bg) 60%);
     color:var(--text);
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   }
-  header,.toolbar,.save-bar,.board-wrap,.face-note,.analysis{max-width:1180px;margin-left:auto;margin-right:auto;}
-  header{margin-bottom:18px;}
+  header,.toolbar,.save-bar,.main,.face-note,.analysis{max-width:1500px;margin-left:auto;margin-right:auto;}
+  header{margin-bottom:14px;}
   h1{font-size:20px;margin:0 0 6px;letter-spacing:2px;font-weight:600;}
   h2{font-size:16px;margin:0 0 12px;letter-spacing:2px;font-weight:600;color:#dbe3f2;}
   .sub{color:var(--muted);font-size:13px;line-height:1.7;}
 
-  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;}
   .toolbar .sep{width:1px;height:22px;background:var(--cell-border);margin:0 4px;}
   button{
     font-family:inherit;font-size:14px;cursor:pointer;
@@ -59,16 +59,26 @@
   }
   .badge.loaded{background:#2d4a34;border-color:#4b7a58;color:#a8e6bb;}
 
+  /* 牌盤 + 側欄 並排 */
+  .main{display:flex;gap:16px;align-items:flex-start;}
+  .board-wrap{flex:1;min-width:0;}
+  .sidebar{
+    width:300px;flex:none;position:sticky;top:12px;
+    background:#1a2130;border:1px solid var(--cell-border);
+    border-radius:12px;padding:16px;
+  }
+
   .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;}
-  body.mode-large .board{min-width:1520px;}
-  body.mode-large .board-wrap{overflow-x:auto;}
 
   .cell{
     position:relative;background:var(--cell);
     border:1px solid var(--cell-border);border-radius:10px;
-    padding:8px;min-height:96px;
-    display:flex;flex-direction:column;gap:6px;overflow:hidden;
+    padding:6px;
+    display:flex;flex-direction:column;gap:5px;overflow:hidden;
+    cursor:pointer;transition:border-color .12s, box-shadow .12s;
   }
+  .cell:hover{border-color:#55648a;}
+  .cell.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(217,164,65,.5);}
   .cell::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#3d4a65;}
   .cell.hl-man::before{background:var(--man);}
   .cell.hl-woman::before{background:var(--woman);}
@@ -87,54 +97,51 @@
     background:#2e3850;border-radius:4px;padding:1px 5px;
   }
 
-  .card{
-    margin-top:auto;position:relative;
-    display:flex;align-items:center;gap:8px;
-    background:linear-gradient(180deg,#2b3550,#242c40);
-    border:1px solid #43506e;border-radius:8px;padding:7px 8px;
-  }
-  .card.is-man{border-color:var(--man);box-shadow:0 0 0 1px rgba(111,168,255,.35) inset;}
-  .card.is-woman{border-color:var(--woman);box-shadow:0 0 0 1px rgba(255,143,177,.35) inset;}
-  .card .meta{display:flex;flex-direction:column;gap:1px;min-width:0;}
-  .card .name{font-size:15px;font-weight:600;letter-spacing:1px;}
-  .card.is-man .name{color:var(--man);}
-  .card.is-woman .name{color:var(--woman);}
-  .card .num{font-size:11px;color:var(--muted);}
-  .arrow{font-size:14px;line-height:1;color:#7ee2a8;margin-left:auto;}
+  .card{margin-top:auto;display:flex;justify-content:center;}
   .flip{transform:scaleX(-1);}
 
   .art{
-    width:44px;height:64px;flex:none;border-radius:5px;
+    width:var(--art-w,44px);height:var(--art-h,64px);flex:none;border-radius:5px;
     background:linear-gradient(180deg,#f7f3e8,#e8e1d1);
     border:1px solid #c9c0ab;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:2px;position:relative;overflow:hidden;
     box-shadow:0 1px 3px rgba(0,0,0,.35);
   }
-  .art .art-no{position:absolute;top:2px;left:4px;font-size:9px;font-weight:700;color:#8a7f66;}
   .art .art-suit{position:absolute;bottom:2px;right:4px;font-size:11px;line-height:1;}
-  .art .art-name{font-size:15px;font-weight:800;color:#2b2620;text-align:center;line-height:1.05;padding:0 2px;}
+  .art .art-no{
+    position:absolute;top:3px;left:4px;font-size:11px;font-weight:800;line-height:1;
+    color:#fff;background:rgba(43,38,32,.78);border-radius:4px;padding:1px 4px;
+  }
+  .art .art-name{font-size:13px;font-weight:800;color:#2b2620;text-align:center;line-height:1.05;padding:0 2px;}
   .art .art-band{position:absolute;left:0;right:0;top:0;height:3px;}
   .art-img{
-    width:44px;height:64px;flex:none;object-fit:cover;border-radius:5px;
+    width:var(--art-w,44px);height:var(--art-h,64px);flex:none;object-fit:cover;border-radius:5px;
     border:1px solid #43506e;background:#1a1f2b;
   }
 
   body.mode-text .art,body.mode-text .art-img{display:none;}
 
-  body.mode-large .cell{min-height:170px;}
-  body.mode-large .card{
-    flex-direction:column;align-items:stretch;
-    background:transparent;border:none;padding:0;gap:4px;
-  }
-  body.mode-large .art,body.mode-large .art-img{width:100%;height:110px;object-fit:contain;}
-  body.mode-large .art .art-name{font-size:22px;}
-  body.mode-large .card .name{font-size:13px;text-align:center;}
-  body.mode-large .card .num{text-align:center;}
-  body.mode-large .arrow{margin:0 auto;}
-
-  .face-note{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:16px;}
+  .face-note{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:14px;}
   .face-note b{color:#c7d2e6;}
+
+  /* 側欄內容 */
+  .sb-hint{font-size:13px;color:var(--muted);line-height:1.8;}
+  .sb-title{font-size:12px;letter-spacing:2px;color:var(--accent);margin-bottom:8px;}
+  .sb-slot{font-size:13px;line-height:1.7;color:#c7d2e6;margin-bottom:12px;}
+  .sb-slot b{color:#fff;}
+  .sb-art{
+    width:100%;aspect-ratio:2/3;max-height:420px;border-radius:8px;margin-bottom:12px;
+    background-size:contain;background-position:center;background-repeat:no-repeat;
+    border:1px solid #43506e;background-color:#1a1f2b;
+  }
+  .sb-card{font-size:20px;font-weight:800;letter-spacing:1px;}
+  .sb-card.c-man{color:var(--man);} .sb-card.c-woman{color:var(--woman);}
+  .sb-card.c-bear{color:var(--bear);} .sb-card.c-snake{color:var(--snake);}
+  .sb-en{font-size:12px;color:var(--muted);margin:2px 0 10px;}
+  .sb-kw{font-size:13px;color:#c7d2e6;line-height:1.7;border-top:1px solid #33405a;padding-top:10px;}
+  .sb-dir{font-size:13px;margin-top:10px;color:#7ee2a8;}
+  .sb-dir .lbl{color:var(--muted);}
 
   .analysis{margin-top:28px;}
   .analysis .panel{
@@ -203,10 +210,12 @@
     background:#d9a441;color:#1a1206;font-weight:700;margin-left:2px;
   }
 
+  @media (max-width:1080px){
+    .main{flex-direction:column;}
+    .sidebar{width:100%;position:static;}
+  }
   @media (max-width:860px){
     .board{grid-template-columns:repeat(4,minmax(0,1fr));}
-    body.mode-large .board{min-width:0;}
-    .cell{min-height:84px;}
     input[type=text]{min-width:0;flex:1;}
   }
 </style>
@@ -225,20 +234,25 @@
   <label class="opt">顯示
     <select id="viewMode">
       <option value="mode-small" selected>小圖</option>
-      <option value="mode-large">大圖</option>
       <option value="mode-text">純文字</option>
     </select>
   </label>
-  <label class="opt">男／女朝向
-    <select id="faceMode">
-      <option value="mutual">傳統：彼此相向</option>
-      <option value="fixedRight">固定：皆朝右</option>
+  <label class="opt">男人朝向
+    <select id="manFace">
+      <option value="left">朝左</option>
+      <option value="right" selected>朝右</option>
+    </select>
+  </label>
+  <label class="opt">女人朝向
+    <select id="womanFace">
+      <option value="left" selected>朝左</option>
+      <option value="right">朝右</option>
     </select>
   </label>
   <label class="opt">熊頭
     <select id="bearFace">
-      <option value="left" selected>朝左</option>
-      <option value="right">朝右</option>
+      <option value="left">朝左</option>
+      <option value="right" selected>朝右</option>
     </select>
   </label>
   <label class="opt">蛇頭
@@ -248,6 +262,33 @@
     </select>
   </label>
   <label class="opt"><input type="checkbox" id="showMeaning">顯示宮位語意</label>
+  <span class="sep"></span>
+  <label class="opt" title="你給的圖裡，人物／動物實際面向哪邊">圖中男人
+    <select id="manNative">
+      <option value="left">原生朝左</option>
+      <option value="right" selected>原生朝右</option>
+    </select>
+  </label>
+  <label class="opt" title="你給的圖裡，人物／動物實際面向哪邊">圖中女人
+    <select id="womanNative">
+      <option value="left" selected>原生朝左</option>
+      <option value="right">原生朝右</option>
+    </select>
+  </label>
+  <label class="opt" title="你給的圖裡，動物實際面向哪邊">圖中熊
+    <select id="bearNative">
+      <option value="left">原生朝左</option>
+      <option value="right" selected>原生朝右</option>
+    </select>
+  </label>
+  <label class="opt" title="你給的圖裡，動物實際面向哪邊">圖中蛇
+    <select id="snakeNative">
+      <option value="left" selected>原生朝左</option>
+      <option value="right">原生朝右</option>
+    </select>
+  </label>
+  <label class="opt" title="關閉後一律直接使用原圖，不做水平鏡像"><input type="checkbox" id="autoMirror" checked>自動鏡像牌圖</label>
+  <button id="btnSwapNative" class="ghost" title="把四張圖的原生朝向一次全部對調">⇄ 原生朝向全部對調</button>
   <span class="sep"></span>
   <button id="btnSave">💾 存檔到本機</button>
   <button id="btnLoad">📂 從本機載入</button>
@@ -264,8 +305,11 @@
   <span class="meta" id="timeMeta"></span>
 </div>
 
-<div class="board-wrap">
-  <div class="board" id="board"></div>
+<div class="main">
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+  <aside class="sidebar" id="sidebar"></aside>
 </div>
 <div class="face-note" id="faceNote"></div>
 
@@ -292,7 +336,8 @@
     <div class="legend">
       規則：看每張基準牌<b>頭部朝向</b>的前三格（左：−1、−2、−3 欄；右：＋1、＋2、＋3 欄，同列不跨列），
       取得這三格的宮位號，再對照這些宮位上<b>抽到的牌</b>是否出現在「分析 1」該基準牌的序列裡。<br>
-      有交集者依<b>由近到遠</b>列出，<b>最多三張</b>。牌盤上以金色虛線框標示頭前三格。
+      有交集者依<b>由近到遠</b>列出，<b>最多三張</b>。牌盤上以金色虛線框標示頭前三格。<br>
+      另外：若該基準牌的<b>循環序列</b>中出現<b>男人 / 女人 / 熊 / 蛇</b>任一張人物牌，也一併列在下方。
     </div>
     <div id="overlapList"></div>
   </div>
@@ -364,29 +409,46 @@ function shuffle(arr){
 }
 
 /* ============ 4. 朝向 ============ */
-function computeFacing(drawn, mode){
-  const posOf = {};
-  LAYOUT.forEach((s,i)=>posOf[drawn[i].no]={row:s.row,col:s.col});
-  const m = posOf[28], w = posOf[29];
-  const f = {28:"right",29:"right"};
-  if (mode === "fixedRight") return f;
-  if (m.col <= w.col){ f[28]="right"; f[29]="left"; }
-  else { f[28]="left"; f[29]="right"; }
-  return f;
-}
+/* 男人、女人各自獨立選單（朝左／朝右）；熊、蛇亦為選單 */
 
 /* 四張基準牌的頭朝向 */
-function headDirs(facing){
+function currentDirs(){
   return {
-    28: facing[28],           // 男人
-    29: facing[29],           // 女人
+    28: manFaceEl.value,      // 男人（選單）
+    29: womanFaceEl.value,    // 女人（選單）
     15: bearFaceEl.value,     // 熊（選單）
     7:  snakeFaceEl.value     // 蛇（選單）
   };
 }
 
-/* ============ 5. 真圖偵測 ============ */
-const EXT = ["jpg","png","webp"];
+/* 牌圖的「原生朝向」：由工具列的四個「圖中○」選單決定，
+   也就是你給的圖裡人物／動物實際面向哪邊。
+   與上面「○朝向」（分析用的定義）不同時，就把圖水平鏡像，
+   讓「圖裡看到的臉」與「我設定的方向」一致。 */
+const manNativeEl   = document.getElementById("manNative");
+const womanNativeEl = document.getElementById("womanNative");
+const bearNativeEl  = document.getElementById("bearNative");
+const snakeNativeEl = document.getElementById("snakeNative");
+const autoMirrorEl  = document.getElementById("autoMirror");
+
+function currentNative(){
+  return {
+    28: manNativeEl.value,
+    29: womanNativeEl.value,
+    15: bearNativeEl.value,
+    7:  snakeNativeEl.value
+  };
+}
+
+/* 需要鏡像嗎？自動鏡像關閉時一律不鏡像 */
+function needFlip(no, dirs, native){
+  if (!autoMirrorEl.checked) return false;
+  return !!(native[no] && dirs[no] && dirs[no] !== native[no]);
+}
+
+/* ============ 5. 真圖偵測（pic/ 目錄） ============ */
+const IMG_DIR = "pic";
+const EXT = ["jpg","jpeg","png","webp"];
 const imgCache = {}, imgTried = {};
 
 function tryLoadImage(no, cb){
@@ -401,7 +463,7 @@ function tryLoadImage(no, cb){
   let i = 0;
   (function next(){
     if (i >= EXT.length){ imgCache[no]=null; return cb(null); }
-    const url = `cards/${String(no).padStart(2,"0")}.${EXT[i++]}`;
+    const url = `${IMG_DIR}/${String(no).padStart(2,"0")}.${EXT[i++]}`;
     const img = new Image();
     img.onload  = ()=>{ imgCache[no]=url;  cb(url); };
     img.onerror = ()=> next();
@@ -409,7 +471,7 @@ function tryLoadImage(no, cb){
   })();
 }
 
-/* ============ 6. 手繪牌面 ============ */
+/* ============ 6. 手繪牌面（fallback） ============ */
 function buildArt(card){
   const suit = suitOf(card.no);
   const el = document.createElement("div");
@@ -424,8 +486,10 @@ function buildArt(card){
 
 /* ============ 7. 狀態 ============ */
 const boardEl   = document.getElementById("board");
+const sidebarEl = document.getElementById("sidebar");
 const noteEl    = document.getElementById("faceNote");
-const faceMode  = document.getElementById("faceMode");
+const manFaceEl   = document.getElementById("manFace");
+const womanFaceEl = document.getElementById("womanFace");
 const viewMode  = document.getElementById("viewMode");
 const showMean  = document.getElementById("showMeaning");
 const noteInput = document.getElementById("noteInput");
@@ -438,6 +502,7 @@ const snakeFaceEl=document.getElementById("snakeFace");
 
 let currentDraw = [];
 let currentMeta = { saved:false, savedAt:null, note:"" };
+let selectedSlotNo = null;
 
 /* ============ 8. 時間 ============ */
 function fmtLocal(iso){
@@ -485,6 +550,7 @@ const BASE_CARDS = [
   {no:15, key:"bear",  label:"熊",   cls:"t-bear"},
   {no:7,  key:"snake", label:"蛇",   cls:"t-snake"}
 ];
+const PERSON = [28,29,15,7];   // 男人 / 女人 / 熊 / 蛇
 
 function buildAllCycles(){
   if (currentDraw.length !== 36) return [];
@@ -498,8 +564,6 @@ function buildAllCycles(){
 
 /* ============================================================
    10. 分析2：頭朝向前三格
-   ------------------------------------------------------------
-   回傳由近到遠的宮位號陣列（最多 3 個）。同列，不跨列。
    ============================================================ */
 function reachSlots(cardNo, dir, idx){
   const where = idx.where[cardNo];
@@ -534,7 +598,14 @@ function buildOverlap(cy, idx, dir){
   const hits = slotCards
     .filter(sc => cy.cardSet.has(sc.cardNo))
     .slice(0,3);
-  return {dir, slots: slotCards, hits};
+  // 序列中出現的人物牌（男人/女人/熊/蛇），依序列順序，排除基準牌自身
+  const extra = cy.steps
+    .filter(s => PERSON.includes(s.cardNo) && s.cardNo !== cy.baseNo)
+    .map(s => ({
+      slotNo:s.slotNo, slotName:s.slotName,
+      cardNo:s.cardNo, cardName:s.cardName
+    }));
+  return {dir, slots: slotCards, hits, extra};
 }
 
 function renderOverlaps(){
@@ -545,91 +616,109 @@ function renderOverlaps(){
   }
   const idx = buildIndex();
   const cycles = buildAllCycles();
-  const dirs = {
-    28: computeFacing(currentDraw, faceMode.value)[28],
-    29: computeFacing(currentDraw, faceMode.value)[29],
-    15: bearFaceEl.value,
-    7:  snakeFaceEl.value
-  };
+  const dirs = currentDirs();
 
   cycles.forEach(cy=>{
       const dir = dirs[cy.baseNo];                 // 取這張基準牌的頭朝向（left / right）
+      const dirLabel = dir === "right" ? "朝右 ▶" : "朝左 ◀";
+      const data = buildOverlap(cy, idx, dir);
 
+      const wrap = document.createElement("div");
+      wrap.className = "seq";
 
-//---------------------------
-    const dirLabel = dir === "right" ? "朝右 ▶" : "朝左 ◀";
-    const data = buildOverlap(cy, idx, dir);
+      /* 標題列 */
+      const head = document.createElement("div");
+      head.className = "seq-head";
+      head.innerHTML =
+        `<span class="tag ${cy.cls}">${cy.label}</span>` +
+        `<span class="count">頭${dirLabel}　·　所在第 ${idx.where[cy.baseNo]} 格　·　交集 ${data.hits.length} 張</span>`;
+      wrap.appendChild(head);
 
-    const wrap = document.createElement("div");
-    wrap.className = "seq";
+      /* 頭前三格明細 */
+      const box = document.createElement("div");
+      box.className = "hit-box";
 
-    /* 標題列 */
-    const head = document.createElement("div");
-    head.className = "seq-head";
-    head.innerHTML =
-      `<span class="tag ${cy.cls}">${cy.label}</span>` +
-      `<span class="count">頭${dirLabel}　·　所在第 ${idx.where[cy.baseNo]} 格　·　交集 ${data.hits.length} 張</span>`;
-    wrap.appendChild(head);
+      const title = document.createElement("div");
+      title.className = "hit-title";
+      title.textContent = "頭朝方向前三格（由近到遠）→ 是否出現在分析1序列";
+      box.appendChild(title);
 
-    /* 頭前三格明細 */
-    const box = document.createElement("div");
-    box.className = "hit-box";
+      if (!data.slots.length){
+        const none = document.createElement("div");
+        none.className = "hit-none";
+        none.textContent = "此牌位於列的邊緣，頭朝方向沒有可取的前三格。";
+        box.appendChild(none);
+      }else{
+        const rl = document.createElement("div");
+        rl.className = "reach-list";
+        data.slots.forEach((sc, i)=>{
+          const inSeq = cy.cardSet.has(sc.cardNo);
+          const el = document.createElement("span");
+          el.className = "reach-cell" + (inSeq ? " in-seq" : "");
+          el.innerHTML =
+            `<b>+${i+1}</b> 第 ${sc.slotNo} 格（${sc.slotName}宮）` +
+            ` → 抽到 <b>${sc.cardName}</b> #${sc.cardNo}` +
+            (inSeq ? " ✓" : "");
+          rl.appendChild(el);
+        });
+        box.appendChild(rl);
+      }
 
-    const title = document.createElement("div");
-    title.className = "hit-title";
-    title.textContent = "頭朝方向前三格（由近到遠）→ 是否出現在分析1序列";
-    box.appendChild(title);
+      /* 交集序列 */
+      if (data.hits.length){
+        const chain = document.createElement("div");
+        chain.className = "match-chain";
+        data.hits.forEach((h, i)=>{
+          const st = document.createElement("div");
+          st.className = "match-step";
+          st.innerHTML =
+            `<span class="m-card">${h.cardName} <span style="font-size:10px;opacity:.7">#${h.cardNo}</span>` +
+            `<span class="order-badge">${i+1}</span></span>` +
+            `<span class="m-at">位於第 ${h.slotNo} 格・${h.slotName}宮</span>`;
+          chain.appendChild(st);
+          if (i < data.hits.length - 1){
+            const ar = document.createElement("span");
+            ar.className = "node-arrow";
+            ar.textContent = "→";
+            chain.appendChild(ar);
+          }
+        });
+        box.appendChild(chain);
+      }else{
+        const none = document.createElement("div");
+        none.className = "hit-none";
+        none.textContent = "頭朝前三格與此序列沒有交集。";
+        box.appendChild(none);
+      }
 
-    if (!data.slots.length){
-      const none = document.createElement("div");
-      none.className = "hit-none";
-      none.textContent = "此牌位於列的邊緣，頭朝方向沒有可取的前三格。";
-      box.appendChild(none);
-    }else{
-      const rl = document.createElement("div");
-      rl.className = "reach-list";
-      data.slots.forEach((sc, i)=>{
-        const inSeq = cy.cardSet.has(sc.cardNo);
-        const el = document.createElement("span");
-        el.className = "reach-cell" + (inSeq ? " in-seq" : "");
-        el.innerHTML =
-          `<b>+${i+1}</b> 第 ${sc.slotNo} 格（${sc.slotName}宮）` +
-          ` → 抽到 <b>${sc.cardName}</b> #${sc.cardNo}` +
-          (inSeq ? " ✓" : "");
-        rl.appendChild(el);
-      });
-      box.appendChild(rl);
-    }
+      /* 序列中出現的人物牌（男人 / 女人 / 熊 / 蛇） */
+      if (data.extra && data.extra.length){
+        const et = document.createElement("div");
+        et.className = "hit-title";
+        et.style.marginTop = "10px";
+        et.textContent = "序列中出現的人物牌（男人 / 女人 / 熊 / 蛇）";
+        box.appendChild(et);
+        const ech = document.createElement("div");
+        ech.className = "match-chain";
+        data.extra.forEach((h, i)=>{
+          const st = document.createElement("div");
+          st.className = "match-step";
+          st.innerHTML =
+            `<span class="m-card">${h.cardName} <span style="font-size:10px;opacity:.7">#${h.cardNo}</span></span>` +
+            `<span class="m-at">位於第 ${h.slotNo} 格・${h.slotName}宮</span>`;
+          ech.appendChild(st);
+          if (i < data.extra.length - 1){
+            const ar = document.createElement("span");
+            ar.className = "node-arrow";
+            ar.textContent = "→";
+            ech.appendChild(ar);
+          }
+        });
+        box.appendChild(ech);
+      }
 
-    /* 交集序列 */
-    if (data.hits.length){
-      const chain = document.createElement("div");
-      chain.className = "match-chain";
-      data.hits.forEach((h, i)=>{
-        const st = document.createElement("div");
-        st.className = "match-step";
-        st.innerHTML =
-          `<span class="m-card">${h.cardName} <span style="font-size:10px;opacity:.7">#${h.cardNo}</span>` +
-          `<span class="order-badge">${i+1}</span></span>` +
-          `<span class="m-at">位於第 ${h.slotNo} 格・${h.slotName}宮</span>`;
-        chain.appendChild(st);
-        if (i < data.hits.length - 1){
-          const ar = document.createElement("span");
-          ar.className = "node-arrow";
-          ar.textContent = "→";
-          chain.appendChild(ar);
-        }
-      });
-      box.appendChild(chain);
-    }else{
-      const none = document.createElement("div");
-      none.className = "hit-none";
-      none.textContent = "頭朝前三格與此序列沒有交集。";
-      box.appendChild(none);
-    }
-
-    wrap.appendChild(box);
-    overListEl.appendChild(wrap);
+      wrap.appendChild(box);
+      overListEl.appendChild(wrap);
   });
 
   markReachCells();
@@ -642,12 +731,7 @@ function markReachCells(){
   });
   if (currentDraw.length !== 36) return;
   const idx = buildIndex();
-  const dirs = {
-    28: computeFacing(currentDraw, faceMode.value)[28],
-    29: computeFacing(currentDraw, faceMode.value)[29],
-    15: bearFaceEl.value,
-    7:  snakeFaceEl.value
-  };
+  const dirs = currentDirs();
   const cellEls = boardEl.querySelectorAll(".cell");
 
   Object.keys(dirs).forEach(k=>{
@@ -658,7 +742,6 @@ function markReachCells(){
       const cellEl = cellEls[pos];
       if (cellEl) cellEl.classList.add("reach");
     });
-    /* 基準牌本身也標「head」以示起點 */
     const basePos = LAYOUT.findIndex(s=>s.no===idx.where[cardNo]);
     if (cellEls[basePos]) cellEls[basePos].classList.add("reach","head");
   });
@@ -723,8 +806,7 @@ function renderSequences(){
 function debugDump(){
   if (currentDraw.length !== 36){ console.log("尚無牌陣"); return; }
   const idx = buildIndex();
-  const facing = computeFacing(currentDraw, faceMode.value);
-  const dirs = {28:facing[28], 29:facing[29], 15:bearFaceEl.value, 7:snakeFaceEl.value};
+  const dirs = currentDirs();
 
   console.group("【自檢】循環序列（分析1）");
   buildAllCycles().forEach(cy=>{
@@ -747,6 +829,7 @@ function debugDump(){
       在序列中: cy.cardSet.has(sc.cardNo) ? "✓" : ""
     })));
     console.log(`交集（最多3）：${data.hits.map(h=>h.cardName).join(" → ") || "無"}`);
+    console.log(`序列中人物牌：${data.extra.map(h=>h.cardName).join(" → ") || "無"}`);
   });
   console.groupEnd();
 }
@@ -756,16 +839,24 @@ const SCHEMA = "lenormand-grand-tableau/v1";
 
 function buildSaveObject(){
   const idx = buildIndex();
-  const facing = computeFacing(currentDraw, faceMode.value);
-  const dirs = {28:facing[28], 29:facing[29], 15:bearFaceEl.value, 7:snakeFaceEl.value};
+  const dirs = currentDirs();
 
   const obj = {
     schema: SCHEMA,
     savedAt: currentMeta.savedAt || nowISO(),
     note: noteInput.value.trim(),
-    faceMode: faceMode.value,
+    manFace: manFaceEl.value,
+    womanFace: womanFaceEl.value,
     bearFace: bearFaceEl.value,
     snakeFace: snakeFaceEl.value,
+    nativeFace: {
+      man: manNativeEl.value,
+      woman: womanNativeEl.value,
+      bear: bearNativeEl.value,
+      snake: snakeNativeEl.value
+    },
+    autoMirror: autoMirrorEl.checked,
+    imageSource: "pic",
     draw: currentDraw.map(c => c.no),
     readable: {
       layout: "8欄x5列；第5列置中於第3-6欄",
@@ -797,6 +888,10 @@ function buildSaveObject(){
         inSequence: c.cardSet.has(s.cardNo)
       })),
       hits: data.hits.map(h=>({
+        slot:h.slotNo, slotName:h.slotName,
+        card:h.cardNo, cardName:h.cardName
+      })),
+      extra: (data.extra||[]).map(h=>({
         slot:h.slotNo, slotName:h.slotName,
         card:h.cardNo, cardName:h.cardName
       }))
@@ -851,12 +946,23 @@ function applyLoadedObject(obj){
   currentMeta.note    = (obj.note || "").trim();
 
   noteInput.value = currentMeta.note;
-  if (obj.faceMode === "mutual" || obj.faceMode === "fixedRight")
-    faceMode.value = obj.faceMode;
+  if (obj.manFace === "left" || obj.manFace === "right")
+    manFaceEl.value = obj.manFace;
+  if (obj.womanFace === "left" || obj.womanFace === "right")
+    womanFaceEl.value = obj.womanFace;
   if (obj.bearFace === "left" || obj.bearFace === "right")
     bearFaceEl.value = obj.bearFace;
   if (obj.snakeFace === "left" || obj.snakeFace === "right")
     snakeFaceEl.value = obj.snakeFace;
+
+  const nf = obj.nativeFace;
+  if (nf && typeof nf === "object"){
+    if (nf.man   === "left" || nf.man   === "right") manNativeEl.value   = nf.man;
+    if (nf.woman === "left" || nf.woman === "right") womanNativeEl.value = nf.woman;
+    if (nf.bear  === "left" || nf.bear  === "right") bearNativeEl.value  = nf.bear;
+    if (nf.snake === "left" || nf.snake === "right") snakeNativeEl.value = nf.snake;
+  }
+  if (typeof obj.autoMirror === "boolean") autoMirrorEl.checked = obj.autoMirror;
 
   render();
   updateSaveBar("已載入存檔");
@@ -900,16 +1006,19 @@ const HL_MAP = {
   28:{cls:"hl-man"}, 29:{cls:"hl-woman"},
   15:{cls:"hl-bear"}, 7:{cls:"hl-snake"}
 };
+const CARD_COLOR = {28:"c-man", 29:"c-woman", 15:"c-bear", 7:"c-snake"};
 
 function draw(){
   currentDraw = shuffle(CARDS);
   currentMeta = {saved:false, savedAt:null, note:noteInput.value.trim()};
+  selectedSlotNo = null;
   render();
   updateSaveBar();
 }
 
 function render(){
-  const facing = computeFacing(currentDraw, faceMode.value);
+  const dirs = currentDirs();
+  const native = currentNative();
   boardEl.innerHTML = "";
 
   LAYOUT.forEach((slot, i)=>{
@@ -919,71 +1028,151 @@ function render(){
     cell.className = "cell";
     cell.style.gridRow = slot.row;
     cell.style.gridColumn = slot.col;
+    cell.dataset.slot = slot.no;
 
     if (HL_MAP[card.no]) cell.classList.add(HL_MAP[card.no].cls);
+    if (slot.no === selectedSlotNo) cell.classList.add("selected");
 
+    // 格內只顯示：宮位號 + 宮位名（選用語意）
     const slotLine = document.createElement("div");
     slotLine.className = "slot";
     slotLine.innerHTML =
-      `<span class="no">${slot.no}</span><span>${CARDS[slot.no-1].zh}宮</span>` +
+      '<span class="no">' + slot.no + '</span><span>' + CARDS[slot.no-1].zh + '宮</span>' +
       (showMean.checked
-        ? `<span style="margin-left:auto;font-size:10.5px;opacity:.85">${KEYWORD[slot.no]}</span>`
+        ? '<span style="margin-left:auto;font-size:10.5px;opacity:.85">' + KEYWORD[slot.no] + '</span>'
         : "");
     cell.appendChild(slotLine);
 
+    // 牌圖（不顯示牌名／牌號／朝向箭頭，改到側欄）
     const cardEl = document.createElement("div");
     cardEl.className = "card";
-    if (card.no===28) cardEl.classList.add("is-man");
-    if (card.no===29) cardEl.classList.add("is-woman");
-
     const artNode = buildArt(card);
-    if ((card.no===28||card.no===29) && facing[card.no]==="left")
-      artNode.classList.add("flip");
+    if (needFlip(card.no, dirs, native)) artNode.classList.add("flip");
     cardEl.appendChild(artNode);
 
+    cell.appendChild(cardEl);
+    cell.addEventListener("click", ()=> selectCell(slot.no));
+    boardEl.appendChild(cell);
+
+    // 先接進 DOM 再抓圖：快取命中時 tryLoadImage 會同步回呼，
+    // 若此時 artNode 尚未 connected 會被 isConnected 擋掉，
+    // 導致「重新洗牌」後牌盤只剩手繪文字、不換真圖。
     tryLoadImage(card.no, url=>{
       if (!url || !artNode.isConnected) return;
       const img = document.createElement("img");
       img.className = "art-img";
       img.src = url;
       img.alt = card.zh;
-      if ((card.no===28||card.no===29) && facing[card.no]==="left")
-        img.classList.add("flip");
+      if (needFlip(card.no, dirs, native)) img.classList.add("flip");
       artNode.replaceWith(img);
+      fitBoard();
     });
-
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    meta.innerHTML =
-      `<span class="name">${card.zh}</span>` +
-      `<span class="num">#${card.no} ${card.en}</span>`;
-    cardEl.appendChild(meta);
-
-    if (card.no===28 || card.no===29){
-      const a = document.createElement("span");
-      a.className = "arrow";
-      a.textContent = facing[card.no]==="right" ? "▶" : "◀";
-      cardEl.appendChild(a);
-    }
-
-    cell.appendChild(cardEl);
-    boardEl.appendChild(cell);
   });
 
   const manPos   = LAYOUT[currentDraw.findIndex(c=>c.no===28)];
   const womanPos = LAYOUT[currentDraw.findIndex(c=>c.no===29)];
   const rel = manPos.row===womanPos.row
-    ? `同一列（第 ${manPos.row} 列）`
-    : `第 ${manPos.row} 列 與 第 ${womanPos.row} 列`;
+    ? '同一列（第 ' + manPos.row + ' 列）'
+    : '第 ' + manPos.row + ' 列 與 第 ' + womanPos.row + ' 列';
   const hasImg = Object.values(imgCache).some(Boolean);
+  const arrow = d => (d==="right" ? "右 ▶" : "左 ◀");
+  const pair = (zh, no) => {
+    const n = native[no];
+    if (!n) return `<b>${zh}</b>：定義頭朝${arrow(dirs[no])}`;
+    const mark = needFlip(no, dirs, native) ? "（圖已鏡像對齊）" : "（圖未鏡像）";
+    return `<b>${zh}</b>：定義頭朝${arrow(dirs[no])}／圖原生朝${arrow(n)}${mark}`;
+  };
   noteEl.innerHTML =
-    `<b>男人</b>：第 ${manPos.no} 格　<b>女人</b>：第 ${womanPos.no} 格；相對位置：${rel}；` +
-    `朝向：${faceMode.value==="mutual"?"彼此相向":"皆朝右"}。<br>` +
-    `牌圖來源：${hasImg?"已載入 cards/ 目錄的圖檔":"尚未偵測到 cards/ 圖檔，目前使用程式繪製牌面"}`;
+    pair("男人", 28) + "　" + pair("女人", 29) +
+    '；相對位置：' + rel + '。<br>' +
+    pair("熊", 15) + "　" + pair("蛇", 7) + '。<br>' +
+    '牌圖來源：' + (hasImg
+      ? "已載入 pic/ 目錄的圖檔"
+      : "尚未偵測到 pic/ 圖檔，目前使用程式繪製牌面") +
+    '　｜　若圖裡看到的臉與定義方向相反，改一下工具列的「圖中○」原生朝向即可。';
+
+  // 維持側欄選取狀態
+  if (selectedSlotNo != null) showDetail(selectedSlotNo);
+  else renderSidebarHint();
 
   renderSequences();
   renderOverlaps();
+  fitBoard();
   if (currentMeta.saved) updateSaveBar();
+}
+
+/* ============ 14b. 整面牌陣依視窗高度自動縮放 ============ */
+const CARD_RATIO = 2/3;   // 牌圖 寬:高 = 2:3（建議 pic/ 圖檔比例）
+function fitBoard(){
+  if (!currentDraw.length) return;
+  if (document.body.classList.contains("mode-text")) return;
+  const rect = boardEl.getBoundingClientRect();
+  const top = rect.top;                       // 牌陣頂端距視窗頂
+  const reserveBottom = 16;                   // 底部留白
+  const gap = 8, rows = 5;
+  // 每格非牌圖高度：slot 行 + gap + cell padding + border
+  const chrome = 18 + 5 + 12 + 2;
+  const availH = window.innerHeight - top - reserveBottom;
+  let artH = (availH - (rows-1)*gap - rows*chrome) / rows;
+  // 寬度上限：欄寬
+  const colW = (rect.width - 7*gap) / 8;
+  let artW = artH * CARD_RATIO;
+  if (artW > colW){ artW = colW; artH = artW / CARD_RATIO; }
+  artH = Math.max(46, Math.floor(artH));
+  artW = Math.floor(artH * CARD_RATIO);
+  boardEl.style.setProperty('--art-h', artH + 'px');
+  boardEl.style.setProperty('--art-w', artW + 'px');
+}
+
+/* ============ 14c. 側欄 ============ */
+function selectCell(slotNo){
+  selectedSlotNo = slotNo;
+  document.querySelectorAll(".cell.selected").forEach(el=>el.classList.remove("selected"));
+  const pos = LAYOUT.findIndex(s=>s.no===slotNo);
+  const cellEls = boardEl.querySelectorAll(".cell");
+  if (cellEls[pos]) cellEls[pos].classList.add("selected");
+  showDetail(slotNo);
+}
+
+function renderSidebarHint(){
+  sidebarEl.innerHTML =
+    '<div class="sb-hint">點擊任一格，這裡會顯示該格的宮位、牌名、牌號與朝向等詳細資訊。</div>';
+}
+
+function showDetail(slotNo){
+  const pos = LAYOUT.findIndex(s=>s.no===slotNo);
+  if (pos < 0 || currentDraw.length !== 36){ renderSidebarHint(); return; }
+  const slot = LAYOUT[pos];
+  const card = currentDraw[pos];
+  const dirs = currentDirs();
+  const flip = needFlip(card.no, dirs, currentNative())
+    ? "transform:scaleX(-1);" : "";
+
+  const cached = imgCache[card.no];
+  const artHTML = cached
+    ? `<div class="sb-art" style="background-image:url('${cached}');${flip}"></div>`
+    : `<div class="sb-art" style="display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#2b2620;background:linear-gradient(180deg,#f7f3e8,#e8e1d1);${flip}">${card.zh}</div>`;
+
+  const colorCls = CARD_COLOR[card.no] ? " " + CARD_COLOR[card.no] : "";
+  const natv = currentNative()[card.no];
+  const dirHTML = dirs[card.no]
+    ? `<div class="sb-dir"><span class="lbl">頭部朝向：</span>${dirs[card.no]==="right"?"朝右 ▶":"朝左 ◀"}</div>` +
+      (natv
+        ? `<div class="sb-dir" style="color:#9aa7bd"><span class="lbl">圖中原生：</span>${natv==="right"?"朝右":"朝左"}` +
+          (needFlip(card.no, dirs, currentNative()) ? "　（已鏡像對齊）" : "　（未鏡像）") + `</div>`
+        : "")
+    : "";
+
+  sidebarEl.innerHTML =
+    `<div class="sb-title">選取格位</div>` +
+    `<div class="sb-slot">宮位：<b>第 ${slot.no} 格・${CARDS[slot.no-1].zh}宮</b><br>` +
+    `位置：第 ${slot.row} 列・第 ${slot.col} 欄<br>` +
+    `宮位語意：${KEYWORD[slot.no]}</div>` +
+    artHTML +
+    `<div class="sb-card${colorCls}">${card.zh}</div>` +
+    `<div class="sb-en">#${card.no}　${card.en}</div>` +
+    `<div class="sb-kw">牌義：${KEYWORD[card.no]}</div>` +
+    dirHTML;
 }
 
 /* ============ 15. 事件 ============ */
@@ -1015,10 +1204,19 @@ document.getElementById("fileInput").addEventListener("change", e=>{
   e.target.value = "";
 });
 
-faceMode.addEventListener("change", render);
+manFaceEl.addEventListener("change", render);
+womanFaceEl.addEventListener("change", render);
 showMean.addEventListener("change", render);
 bearFaceEl.addEventListener("change", render);
 snakeFaceEl.addEventListener("change", render);
+[manNativeEl, womanNativeEl, bearNativeEl, snakeNativeEl, autoMirrorEl]
+  .forEach(el => el.addEventListener("change", render));
+document.getElementById("btnSwapNative").addEventListener("click", ()=>{
+  const swap = el => { el.value = el.value === "left" ? "right" : "left"; };
+  [manNativeEl, womanNativeEl, bearNativeEl, snakeNativeEl].forEach(swap);
+  render();
+});
+window.addEventListener("resize", fitBoard);
 viewMode.addEventListener("change", e=>{
   document.body.className = e.target.value;
   render();
@@ -1032,6 +1230,7 @@ noteInput.addEventListener("input", ()=>{
 
 /* ============ 16. 啟動 ============ */
 draw();
+window.addEventListener("load", fitBoard);
 </script>
 </body>
 </html>
